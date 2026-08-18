@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import Any, Iterable
 
@@ -41,8 +41,15 @@ class OpenAICompatibleProvider:
             raise ProviderError(f"OpenAI-compatible chat failed: {format_provider_error(e)}") from e
 
         content = response.choices[0].message.content or ""
+        finish_reason = response.choices[0].finish_reason
         if not content.strip():
             raise ProviderError("Model returned empty response.")
+        if finish_reason == "length":
+            raise ProviderError(
+                f"Model output was truncated by max_tokens limit. " 
+                f"Requested max_tokens={max_tokens}; model hit the cap before completing. " 
+                f"Output so far: {len(content)} chars. Increase max_tokens or shorten the prompt."
+            )
         return content
 
     def stream_chat(

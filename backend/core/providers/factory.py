@@ -12,6 +12,10 @@ _PROVIDER_MAP: dict[str, type] = {
     "anthropic": AnthropicProvider,
     "openai_compatible": OpenAICompatibleProvider,
     "OpenAI": OpenAICompatibleProvider,
+    # OpenAI-compatible aliases (same protocol, different preset names)
+    "minimax": OpenAICompatibleProvider,
+    "MiniMax": OpenAICompatibleProvider,
+    "custom_openai_compatible": OpenAICompatibleProvider,
     "local": LocalEmbeddingProvider,
 }
 
