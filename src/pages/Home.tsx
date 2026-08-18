@@ -3,7 +3,7 @@ import { Typography, Button, Spin, Modal, Form, Input, message } from 'antd'
 import {
   PlusOutlined, BookOutlined, SearchOutlined, ExperimentOutlined,
   EditOutlined, UploadOutlined, ClockCircleOutlined,
-  FileTextOutlined, FolderOutlined,
+  FileTextOutlined,
 } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
 import { useKnowledgeStore } from '../stores/knowledge'
@@ -166,18 +166,19 @@ export default function Home() {
           </div>
         ) : knowledgeBases.length === 0 ? (
           <div className="kb-hub-empty">
-            <div className="kb-hub-empty-icon">
-              <FolderOutlined />
+            <div className="kb-hub-empty-inner">
+              <Typography.Title level={5} className="kb-hub-empty-title">
+                还没有知识库
+              </Typography.Title>
+              <Typography.Text className="kb-hub-empty-sub">
+                创建一个知识库，开始按研究方向管理你的文献
+              </Typography.Text>
+              <div className="kb-hub-empty-actions">
+                <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateOpen(true)}>
+                  新建知识库
+                </Button>
+              </div>
             </div>
-            <Typography.Title level={5} style={{ color: 'var(--ink-caption)', marginBottom: 8 }}>
-              还没有知识库
-            </Typography.Title>
-            <Typography.Text type="secondary" style={{ display: 'block', marginBottom: 20 }}>
-              创建一个知识库，开始按研究方向管理你的文献
-            </Typography.Text>
-            <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateOpen(true)}>
-              新建知识库
-            </Button>
           </div>
         ) : (
           <div className="kb-hub-layout">

@@ -21,7 +21,10 @@ import type { AnalysisResult as AnalysisResultType } from '../types/analysis'
 
 /* ─── Markdown renderer for AI-generated academic content ─── */
 function Markdown({ children }: { children: unknown }) {
-  const text = typeof children === 'string' ? children : children == null ? '' : String(children)
+  const raw = typeof children === 'string' ? children : children == null ? '' : String(children)
+  // Hide MiniMax-M3 reasoning blocks. The blocks are preserved in the
+  // stored data so nothing is lost; we just suppress them visually here.
+  const text = raw.replace(/<think>[\s\S]*?<[\\/]think>/g, '').trimStart()
   return (
     <div className="md-body">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>
@@ -552,12 +555,6 @@ function stripNumbering(title: string): string {
   return title.replace(/^\d+[\.\)、]\s*/, '').trim()
 }
 
-function truncateBody(body: string, maxLen: number): string {
-  const text = body.replace(/\n{3,}/g, '\n\n').trim()
-  if (text.length <= maxLen) return text
-  return text.slice(0, maxLen).replace(/\n\S*$/, '') + '…'
-}
-
 function parseReadingCard(content: string): ParsedSection[] {
   const lines = content.split('\n')
   const raw: { title: string; lines: string[] }[] = []
@@ -623,7 +620,7 @@ function SectionCard({ section, accent }: { section: ParsedSection; accent: bool
           </Tag>
         )}
       </div>
-      <Markdown>{truncateBody(section.body, 500)}</Markdown>
+      <Markdown>{section.body}</Markdown>
     </div>
   )
 }
@@ -635,7 +632,7 @@ function ReadingCard({ content }: ReadingCardProps) {
   if (sections.length === 0) {
     return (
       <Section icon={<ReadOutlined />} title="阅读卡片">
-        <Markdown>{truncateBody(text, 800)}</Markdown>
+        <Markdown>{text}</Markdown>
       </Section>
     )
   }
@@ -677,7 +674,7 @@ function ReadingCard({ content }: ReadingCardProps) {
           borderRadius: 'var(--radius-md)',
           borderLeft: '3px solid var(--accent)',
         }}>
-          <Markdown>{truncateBody(oneLiner.body, 200)}</Markdown>
+          <Markdown>{oneLiner.body}</Markdown>
         </div>
       )}
 
